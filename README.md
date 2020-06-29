@@ -43,7 +43,7 @@ Link to the [final report](https://github.com/Z2hMedia/capstone_machine_learning
 
 ```python src/02_preprocessing.py --test=data/X_pred.zip```
 
-#### Generate predicted `unacast_session_count` on the preprocessed data
+#### Generate predicted `unacast_session_count` from the preprocessed data above
 ```python src/07_prediction.py --new_data=data/processed_pred.zip```
 
 ### To automate script execution using the Makefile:
