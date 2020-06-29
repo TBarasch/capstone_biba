@@ -1,7 +1,7 @@
 Internal report
 ================
 Saurav Chowdhury, Sirine Chahma, Reiko Okamoto, Tani Barasch
-17/06/2020
+29/06/2020
 
   - [Introduction and purpose](#introduction-and-purpose)
   - [Description of the data](#description-of-the-data)
@@ -161,19 +161,19 @@ extreme values than the mean.
 ## Rationale behind the hold-out set
 
 The original data consisted of 24 monthly observations for 2506
-Biba-enabled playgrounds in the United States. The dates ranged from
+Biba-enabled playgrounds in the United States with one exception. One
+playground was determined to be actually located in Canada so its
+observations were removed prior to data splitting. The dates ranged from
 January 2018 to December 2019. However, as mentioned in the previous
-section, observations from January 2018 were excluded from modeling. It
-was also found that one playground was actually located in Canada. All
-observations from that playground were subsequently removed. The
+section, observations from January 2018 were excluded from modeling. The
 observations from the last three months (October 2019 to December 2019)
 were set aside for model testing. Observations from February 2018
-through September 2019 were randomly assigned to training and validation
-sets using scikit-learn’s `train_test_split` with one exception. When
-pursuing a time-series approach, to avoid data leakage, the training set
-consisted of observations from February 2018 through June 2019 while the
-validation set consisted of observations from July 2019 through
-September 2019.
+through September 2019 were randomly assigned into training and
+validation sets using scikit-learn’s `train_test_split` with one
+exception. When pursuing a time-series approach, to avoid data leakage,
+the training set consisted of observations from February 2018 through
+June 2019 while the validation set consisted of observations from July
+2019 through September 2019.
 
 ## Analysis with the original dataset
 
@@ -288,17 +288,17 @@ variable.
 
 A time-series approach was pursued in which the lagged target variable
 was included as an explanatory variable. We assumed that session counts
-would be similar across consecutive months for a given playground and
-would therefore serve as useful input signals. It is worth mentioning
-that, when fitting a `XGBRegressor` to this data, we optimized the
-hyperparameters using nested cross-validation as opposed to *k*-fold
-cross-validation because the prior is more robust to temporal
-dependence. However, we could not use scikit-learn’s implementation of a
-time-series cross-validator because the number of observations for each
-month was inconsistent. As a result, we created our own implementation
-of nested cross-validation. With a validation RMSE value of 176
-sessions, it did not outperform the off-the-shelf regression models
-mentioned above.
+would be related to one another across consecutive months for a given
+playground and would therefore serve as useful input signals. It is
+worth mentioning that, when fitting a `XGBRegressor` to this data, we
+optimized the hyperparameters using nested cross-validation as opposed
+to *k*-fold cross-validation because the prior is more robust to
+temporal dependence. However, we could not use scikit-learn’s
+implementation of a time-series cross-validator because the number of
+observations for each month was inconsistent. As a result, we created
+our own implementation of nested cross-validation. With a validation
+RMSE value of 176 sessions, it did not outperform the off-the-shelf
+regression models mentioned above.
 
 #### Mixed effects
 
@@ -399,8 +399,8 @@ to 0 prior to this calculation. With respect to the residual plots for
 the training data, a similar trend is observed across the three models.
 The error value decreases linearly from 0 to -500 sessions as the true
 training value increases from 0 to 3000 sessions. This suggests that the
-bias is higher for high-count predictions. The large drop observed
-around the 3000 mark could be attributed to the fact that
+bias is higher for high-count predictions. The large drop and cluster of
+points observed along the 3000 mark could be attributed to the fact that
 `unacast_session_count` above 3000 sessions were normalized to fall
 between 3000 and 4000 sessions.
 
@@ -422,7 +422,7 @@ of sessions is 500.
 
 Our data product consists of three boosting models that predict the
 median `unacast_session_count`. We selected these models because they
-are the least worst-performing models we came across in our analysis,
+were some of the best performing models we came across in our analysis,
 they are relatively fast to train, and the median is less sensitive to
 extreme values than the mean, as mentioned earlier. Their performance is
 as follows:
