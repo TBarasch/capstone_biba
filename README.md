@@ -37,7 +37,7 @@ Link to the [final report](https://github.com/Z2hMedia/capstone_machine_learning
 ```Rscript -e "library(rmarkdown); render('doc/internal_report.Rmd', output_format = 'github_document')"```
 
 #### Preprocess new data
-- Ensure that the data you want to use for model training is saved in the `/data` directory with the name `playground_stats.csv`. The pipeline will use this dataset to fit the models.
+- Ensure that the data you want to use for model training is saved in the `/data` directory with the name `playground_stats.csv`. The pipeline will use this dataset to fit the models if they do not already exist.
 - Make sure that the data you want to predict on is in the `/data` directory with the name `X_pred.zip`. This file may or may not contain the target variable as one of its features.
 
 ```python src/02_preprocessing.py --test=data/X_pred.zip```
@@ -59,7 +59,7 @@ Link to the [final report](https://github.com/Z2hMedia/capstone_machine_learning
 4. The report will be generated in the `doc` folder.
 
 #### To predict `unacast_session_count` from trained models using the Makefile:
-1. Ensure that the data you want to use for model training is saved in the `/data` directory with the name `playground_stats.csv`. The pipeline will use this dataset to fit the models.
+1. Ensure that the data you want to use for model training is saved in the `/data` directory with the name `playground_stats.csv`. The pipeline will use this dataset to fit the models if they do not already exist.
 2. Make sure that the data you want to predict on is in the `/data` directory with the name `X_pred.zip`. This file may or may not contain the target variable as one of its features.
 3. Enter the virtual environment (see above).
 4. In the command line, run `make predict` from the root of the repository.
