@@ -36,7 +36,7 @@ Link to the [final report](https://github.com/Z2hMedia/capstone_machine_learning
 #### Render the RMarkdown report
 ```Rscript -e "library(rmarkdown); render('doc/internal_report.Rmd', output_format = 'github_document')"```
 
-#### Preprocess new raw data to predict on
+#### Preprocess raw data to predict on
 
 - Make sure that the data you want to predict on is in the `/data` directory with the name `X_pred.zip`. This file may or may not contain the target variable as one of its features.
 - Even if the data you want to predict on is the same as the one you used to fit the models, you still need to run the following command.
