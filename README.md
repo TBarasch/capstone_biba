@@ -36,14 +36,14 @@ Link to the [final report](https://github.com/Z2hMedia/capstone_machine_learning
 #### Render the RMarkdown report
 ```Rscript -e "library(rmarkdown); render('doc/internal_report.Rmd', output_format = 'github_document')"```
 
-#### Preprocess new raw data to predict on
+#### Preprocess raw data to predict on
 
 - Make sure that the data you want to predict on is in the `/data` directory with the name `X_pred.zip`. This file may or may not contain the target variable as one of its features.
 - Even if the data you want to predict on is the same as the one you used to fit the models, you still need to run the following command.
 
 ```python src/02_preprocessing.py --test=data/X_pred.zip```
 
-#### Generate predicted `unacast_session_count` on the preprocessed data
+#### Generate predicted `unacast_session_count` from the preprocessed data above
 ```python src/07_prediction.py --new_data=data/processed_pred.zip```
 
 ### To automate script execution using the Makefile:
