@@ -36,13 +36,13 @@ Link to the [final report](https://github.com/Z2hMedia/capstone_machine_learning
 #### Render the RMarkdown report
 ```Rscript -e "library(rmarkdown); render('doc/internal_report.Rmd', output_format = 'github_document')"```
 
-#### Preprocess new data
-- Ensure that the data you want to use for model training is saved in the `/data` directory with the name `playground_stats.csv`. The pipeline will use this dataset to fit the models if they do not already exist.
+#### Preprocess new raw data for predicting
+
 - Make sure that the data you want to predict on is in the `/data` directory with the name `X_pred.zip`. This file may or may not contain the target variable as one of its features.
 
 ```python src/02_preprocessing.py --test=data/X_pred.zip```
 
-#### Predict on new data
+#### Predict on processed data
 ```python src/07_prediction.py --new_data=data/processed_pred.zip```
 
 ### To automate script execution using the Makefile:
